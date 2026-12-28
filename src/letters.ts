@@ -229,7 +229,7 @@ export function targets(text: string, rand: () => number): Target[] {
   const plan = layout(text)
   if (!plan) return []
   const { cap, lines, squeeze, shift } = plan
-  const lanes = Math.min(3, Math.max(1, Math.round((cap * 0.14) / (ROD_R * 2.25))))
+  const lanes = Math.min(3, Math.max(1, Math.round((cap * 0.125) / (ROD_R * 2.25))))
   const out: Target[] = []
   let letter = -1
   lines.forEach((line, row) => {
@@ -243,7 +243,13 @@ export function targets(text: string, rand: () => number): Target[] {
         for (const stroke of gl.s) {
           for (const run of splitCorners(stroke.map(([x, y]): P => [pen + x * cap * squeeze, zBase - y * cap]))) lay(run, lanes, rand, (x, z, a) => {
             const order = (row + (x + TEXT_R) / (2 * TEXT_R)) / lines.length
-            if (clear(out, x, z, a)) out.push({ x, z, a, order, letter })
+            // No room here? Nudge it along its stroke before giving up on it.
+            for (const n of [0, 0.7, -0.7, 1.4, -1.4, 2, -2]) {
+              const nx = x + Math.cos(a) * n * ROD_R, nz = z + Math.sin(a) * n * ROD_R
+              if (!clear(out, nx, nz, a)) continue
+              out.push({ x: nx, z: nz, a, order, letter })
+              break
+            }
           })
         }
         pen += (gl.w * squeeze + gapAt(squeeze)) * cap

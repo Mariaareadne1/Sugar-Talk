@@ -19,8 +19,8 @@ export const rodMaterial = () => new MeshPhysicalMaterial({ roughness: 0.42, cle
 
 export type Rods = { mesh: InstancedMesh; dye: Uint8Array; sync(s: Sprinkles): void }
 
-export function makeRods(n: number, rand: () => number, material: Material): Rods {
-  const mesh = new InstancedMesh(rodGeometry(), material, n)
+export function makeRods(n: number, rand: () => number, material: Material, small: boolean): Rods {
+  const mesh = new InstancedMesh(rodGeometry(small ? 6 : 8), material, n)
   mesh.instanceMatrix.setUsage(DynamicDrawUsage)
   mesh.castShadow = mesh.receiveShadow = true
   mesh.frustumCulled = false

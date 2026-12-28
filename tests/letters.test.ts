@@ -34,8 +34,19 @@ describe('writing', () => {
   })
   it('draws every stroke: an H has its bar, an E has three', () => {
     const near = (all: { a: number }[]) => all.filter((s) => Math.abs(Math.sin(s.a)) < 0.3).length
-    expect(near(targets('something sweet h', rand))).toBeGreaterThan(12)
+    expect(near(targets('say something sweet', rand))).toBeGreaterThan(14)
     expect(near(targets('happy birthday hhh', rand))).toBeGreaterThan(12)
+  })
+})
+
+describe('crossbars', () => {
+  it('an H keeps the middle of its bar at every size', () => {
+    for (const t of ['h', 'hh', 'hhh hhh', 'say something sweet', 'happy birthday sam i love you', 'thank you for everything']) {
+      const plan = layout(t)!
+      const all = targets(t, rand)
+      const at = [...plan.lines.join('').replace(/ /g, '')].flatMap((c, i) => (c === 'H' ? [i] : []))
+      for (const i of at) expect(all.filter((s) => s.letter === i && Math.abs(Math.sin(s.a)) < 0.4).length, t).toBeGreaterThan(0)
+    }
   })
 })
 

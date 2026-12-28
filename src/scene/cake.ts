@@ -38,10 +38,10 @@ function creamNormals(rand: () => number): DataTexture {
 }
 
 /** The frosted body: spiral marks on top, a soft shoulder, comb lines down the side. */
-function body(): BufferGeometry {
-  const A = 384
+function body(small: boolean): BufferGeometry {
+  const A = small ? 224 : 384, rows = small ? 190 : 280
   const ring: { r: number; y: number; top: number }[] = []
-  for (let i = 0; i <= 280; i++) ring.push({ r: (0.95 * i) / 280, y: 0, top: 1 })
+  for (let i = 0; i <= rows; i++) ring.push({ r: (0.95 * i) / rows, y: 0, top: 1 })
   for (let i = 1; i <= 8; i++) {
     const a = (i / 8) * (Math.PI / 2)
     ring.push({ r: 0.95 + 0.05 * Math.sin(a), y: -0.05 + 0.05 * Math.cos(a), top: 1 - i / 8 })
@@ -75,8 +75,8 @@ function body(): BufferGeometry {
 }
 
 /** One squeeze from a star nozzle: fat at the front, pulled out to a tail. Points along +x, sits on y = 0. */
-function shell(): BufferGeometry {
-  const T = 22, A = 40
+function shell(small: boolean): BufferGeometry {
+  const T = small ? 12 : 18, A = small ? 24 : 40
   const pos: number[] = [], uv: number[] = [], index: number[] = []
   for (let j = 0; j <= T; j++) {
     const t = j / T
@@ -110,7 +110,7 @@ export type Cake = {
   table: MeshLambertMaterial
 }
 
-export function makeCake(rand: () => number): Cake {
+export function makeCake(rand: () => number, small: boolean): Cake {
   const group = new Group()
   const normals = creamNormals(rand)
   const dabs: { value: Texture | null } = { value: null }
@@ -150,7 +150,7 @@ export function makeCake(rand: () => number): Cake {
 
   const base = cream(true)
   const piping = cream(false)
-  const top = new Mesh(body(), base)
+  const top = new Mesh(body(small), base)
   top.castShadow = top.receiveShadow = true
   group.add(top)
 
@@ -187,7 +187,7 @@ export function makeCake(rand: () => number): Cake {
       mats.push(new Matrix4().compose(new Vector3(Math.cos(a) * 1.0, y, Math.sin(a) * 1.0), q, new Vector3(sz * 1.15, sz, sz)))
     }
   }
-  const shells = new InstancedMesh(shell(), piping, mats.length)
+  const shells = new InstancedMesh(shell(small), piping, mats.length)
   mats.forEach((m, i) => shells.setMatrixAt(i, m))
   shells.castShadow = shells.receiveShadow = true
   shells.frustumCulled = false

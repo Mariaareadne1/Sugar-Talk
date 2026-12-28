@@ -30,10 +30,10 @@ const rand = () => {
 const canvas = $<HTMLCanvasElement>('cake')
 const stage = makeStage(canvas, small)
 const { renderer, scene, camera } = stage
-const cake = makeCake(rand)
+const cake = makeCake(rand, small)
 const sprinkles = new Sprinkles(small ? 1200 : 1500, rand)
 const rodMat = rodMaterial()
-const rods = makeRods(sprinkles.n, rand, rodMat)
+const rods = makeRods(sprinkles.n, rand, rodMat, small)
 const jar = makeJar(rand, rodMat)
 scene.add(cake.group, rods.mesh, jar.group)
 cake.dabs.value = stage.dabs.texture
