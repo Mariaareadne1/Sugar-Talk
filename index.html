@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sugar Talk</title>
+  <meta name="claude:search" content="An interactive 3D cake. Talk, and your voice shakes sprinkles onto the frosting. Stop, and they roll into place and spell what you said. You can type instead, change the frosting, and send the cake as a link.">
+  <meta name="description" content="Say something to a cake. The sprinkles write it down.">
+  <meta name="theme-color" content="#d94a72">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='13' y='3' width='7' height='26' rx='3.5' transform='rotate(38 16 16)' fill='%23f23d8c'/></svg>">
+</head>
+<body>
+  <canvas id="cake" role="img" aria-label="A frosted cake"></canvas>
+  <p id="said" class="hidden" aria-live="polite"></p>
+  <main id="bar">
+    <p id="note" role="status"></p>
+    <div id="idle" class="row">
+      <button id="talk" class="big" type="button"><span class="meter" aria-hidden="true"></span><span id="talk-label">Talk to the cake</span></button>
+      <button id="send" class="big light" type="button" hidden>Send this cake</button>
+      <button id="type" class="quiet" type="button">Type it instead</button>
+    </div>
+    <form id="typing" class="row" hidden>
+      <label class="hidden" for="words">What should the cake say?</label>
+      <input id="words" type="text" maxlength="90" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="happy birthday sam">
+      <button class="big light" type="submit">Write it</button>
+      <button id="back" class="quiet" type="button">Cancel</button>
+    </form>
+  </main>
+  <div id="looks" role="radiogroup" aria-label="Frosting"></div>
+  <button id="sound" type="button" aria-pressed="true" aria-label="Sound">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="wave" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4"/><path class="mute" d="m16 9.5 5 5m0-5-5 5"/></svg>
+  </button>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
