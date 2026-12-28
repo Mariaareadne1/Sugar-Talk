@@ -2,34 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Sugar Talk</title>
-  <meta name="claude:search" content="An interactive 3D cake. Talk, and your voice shakes sprinkles onto the frosting. Stop, and they roll into place and spell what you said. You can type instead, change the frosting, and send the cake as a link.">
-  <meta name="description" content="Say something to a cake. The sprinkles write it down.">
-  <meta name="theme-color" content="#d94a72">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='13' y='3' width='7' height='26' rx='3.5' transform='rotate(38 16 16)' fill='%23f23d8c'/></svg>">
+  <meta name="claude:search" content="A voice input effect inside a chat. While you talk, a little heap of sprinkles in the message box moves with your voice, and sprinkles lift off and turn into the words you said.">
+  <meta name="description" content="A chat voice input where your voice moves a heap of sprinkles, and the sprinkles become your words.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='13' y='4' width='6' height='24' rx='3' transform='rotate(38 16 16)' fill='%23ec4a86'/></svg>">
 </head>
 <body>
-  <canvas id="cake" role="img" aria-label="A frosted cake"></canvas>
-  <p id="said" class="hidden" aria-live="polite"></p>
-  <main id="bar">
-    <p id="note" role="status"></p>
-    <div id="idle" class="row">
-      <button id="talk" class="big" type="button"><span class="meter" aria-hidden="true"></span><span id="talk-label">Talk to the cake</span></button>
-      <button id="send" class="big light" type="button" hidden>Send this cake</button>
-      <button id="type" class="quiet" type="button">Type it instead</button>
-    </div>
-    <form id="typing" class="row" hidden>
-      <label class="hidden" for="words">What should the cake say?</label>
-      <input id="words" type="text" maxlength="90" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="happy birthday sam">
-      <button class="big light" type="submit">Write it</button>
-      <button id="back" class="quiet" type="button">Cancel</button>
+  <main>
+    <header><span class="face" aria-hidden="true">M</span><h1>Mia</h1></header>
+    <ol id="chat" aria-live="polite">
+      <li class="them">it's grandma's birthday today btw</li>
+      <li class="me">wait what</li>
+      <li class="them">we're about to call her. want me to say anything?</li>
+    </ol>
+    <form id="box">
+      <canvas id="grains" aria-hidden="true"></canvas>
+      <div id="spoken" hidden></div>
+      <textarea id="text" rows="1" aria-label="Message" placeholder="Message Mia"></textarea>
+      <button id="act" type="button" aria-label="Talk">
+        <svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+        <svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="7.5" width="9" height="9" rx="2"/></svg>
+        <svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6 11.2l6-6 6 6"/></svg>
+      </button>
     </form>
+    <p id="note" role="status"></p>
   </main>
-  <div id="looks" role="radiogroup" aria-label="Frosting"></div>
-  <button id="sound" type="button" aria-pressed="true" aria-label="Sound">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="wave" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4"/><path class="mute" d="m16 9.5 5 5m0-5-5 5"/></svg>
-  </button>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
